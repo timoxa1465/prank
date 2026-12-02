@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Пранк</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #000080;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  user-select: none;
+  -webkit-user-select: none;
+}
+h1 { font-size: 28px; margin-bottom: 10px; text-align: center; }
+h2 { font-size: 18px; color: #ff6666; margin-bottom: 30px; }
+input {
+  width: 160px; padding: 12px; font-size: 24px;
+  text-align: center; border: 2px solid white;
+  border-radius: 8px; background: #000050; color: white;
+  outline: none; margin-bottom: 15px;
+}
+button {
+  padding: 12px 30px; font-size: 18px;
+  background: #333; color: white; border: none;
+  border-radius: 8px; cursor: pointer;
+}
+#error { color: yellow; margin-top: 15px; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Ваше устройство заблокировано</h1>
+<h2>Обнаружены вирусы</h2>
+<input type="password" id="code" inputmode="numeric" maxlength="4" placeholder="Код">
+<button onclick="check()">Ввести код</button>
+<div id="error"></div>
+<script>
+const input = document.getElementById('code');
+input.focus();
+input.addEventListener('input', () => {
+  if (input.value.length === 4) check();
+});
+function check() {
+  if (input.value === '1234') {
+    document.body.innerHTML = '<h1 style="font-size:40px">🎉</h1>';
+  } else {
+    document.getElementById('error').textContent = 'Неверный код. Попробуйте снова.';
+    input.value = '';
+  }
+}
+</script>
+</body>
+</html>   
